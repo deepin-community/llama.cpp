@@ -1,0 +1,112 @@
+# Debconf translations for llama.cpp.
+# Copyright (C) 2025 THE llama.cpp'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the llama.cpp package.
+# Joás Gomes <joasgsantos@gmail.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: llama.cpp_9951+dfsg-3\n"
+"Report-Msgid-Bugs-To: llama.cpp@packages.debian.org\n"
+"POT-Creation-Date: 2026-06-23 19:03+0000\n"
+"PO-Revision-Date: 2026-07-23 16:28-0300\n"
+"Last-Translator: Joás Gomes <joasgsantos@gmail.com>\n"
+"Language-Team: l10n portuguese <debian-l10n-portuguese@lists.debian.org>\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.6\n"
+
+#. Type: select
+#. Choices
+#: ../llama.cpp-tools.templates:1001
+msgid "\"SimpleChat\" UI"
+msgstr "Interface do \"SimpleChat\""
+
+#. Type: select
+#. Choices
+#: ../llama.cpp-tools.templates:1001
+msgid "Download UI from upstream"
+msgstr "Baixe a interface do repositório original"
+
+#. Type: select
+#. Choices
+#: ../llama.cpp-tools.templates:1001
+msgid "None"
+msgstr "Nenhum"
+
+#. Type: select
+#. Choices
+#. Type: string
+#. Description
+#: ../llama.cpp-tools.templates:1001 ../llama.cpp-tools.templates:2001
+msgid "Custom path"
+msgstr "Caminho específico"
+
+#. Type: select
+#. Description
+#: ../llama.cpp-tools.templates:1002
+msgid "Which default UI would you like to use with llama-server?"
+msgstr "Qual padrão de interface você gostaria de usar no servidor do llama?"
+
+#. Type: select
+#. Description
+#: ../llama.cpp-tools.templates:1002
+msgid ""
+"This option sets the default UI for the llama-server to use. You can always "
+"override this at runtime by passing the --path option to llama-server."
+msgstr ""
+"Esta opção define a interface padrão que o servidor do llama usará. Você "
+"sempre pode sobrescrevê-la em tempo de execução passando a opção --path para "
+"o servidor do llama."
+
+#. Type: select
+#. Description
+#: ../llama.cpp-tools.templates:1002
+msgid ""
+"This package comes with the minimal \"SimpleChat\" UI, which is no longer "
+"being actively developed. The package maintainers suggest that instead, you "
+"choose to download the UI from upstream, which Debian cannot ship (yet) "
+"because of missing dependencies. If you choose to download the UI, you will "
+"need an active internet connection that can reach the huggingface.co servers."
+msgstr ""
+"Esse pacote vem com uma interface minimalista do \"SimpleChat\", a qual teve "
+"seu desenvolvimento interrompido. Os responsáveis pelo pacote sugerem baixar "
+"a interface do repositório original, a qual o Debian não pode (ainda) enviar "
+"por causa da falta de dependências. Se você escolher baixar a interface, "
+"precisará de uma conexão ativa com a internet que consiga se comunicar com "
+"os servidores do domínio huggingface.co"
+
+#. Type: select
+#. Description
+#: ../llama.cpp-tools.templates:1002
+msgid ""
+"If you elect to supply a custom path to an UI, you will be asked to enter it "
+"on the next screen."
+msgstr ""
+"Se você escolher inserir um caminho específico para uma interface, ele será "
+"pedido na próxima tela."
+
+#. Type: string
+#. Description
+#: ../llama.cpp-tools.templates:2001
+msgid "Enter a custom path to an UI:"
+msgstr "Indique um caminho específico para uma interface:"
+
+#. Type: error
+#. Description
+#: ../llama.cpp-tools.templates:3001
+msgid "Invalid directory"
+msgstr "Diretório inválido"
+
+#. Type: error
+#. Description
+#: ../llama.cpp-tools.templates:3001
+msgid "The path you entered does not exist, or does not point to a directory."
+msgstr "O caminho que você indicou não existe ou não aponta para um diretório."
+
+#. Type: error
+#. Description
+#: ../llama.cpp-tools.templates:3001
+msgid "Please return to the previous screen and fix this."
+msgstr "Por favor, retorne à tela anterior e resolva esse problema."

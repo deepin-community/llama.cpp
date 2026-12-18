@@ -1,4 +1,5 @@
 man/man1/llama-batched-bench.1
+man/man1/llama-fit-params.1
 man/man1/llama-gguf-split.1
 man/man1/llama-imatrix.1
 man/man1/llama-mtmd-cli.1

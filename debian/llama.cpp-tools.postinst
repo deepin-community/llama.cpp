@@ -23,8 +23,7 @@ update_default_ui_link() {
 }
 
 download_ui_from_huggingface() {
-    dver="$(dpkg-query -f '${Version}' -W llama.cpp-tools)"
-    build="${dver%%[!0-9]*}"
+    build="$(cat /usr/share/doc/libllama1/nightly-tag.txt | sed 's/^b//')"
     out_dir="/var/lib/llama.cpp/llama-server/ui/$build"
 
     if [ -d "$out_dir" ]; then
@@ -36,35 +35,19 @@ download_ui_from_huggingface() {
     umask 022
     mkdir -p "$out_dir-temp"
 
-    base_url="https://huggingface.co/buckets/ggml-org/llama-ui/resolve"
-    files="dist.tar.gz dist.tar.gz.sha256"
-    failed=0
-    for iterfile in $files; do
-        file_url="$base_url/b$build/$iterfile?download=true"
-        if [ -e /usr/bin/wget ]; then
-            wget -q -O "$out_dir-temp/$iterfile" "$file_url" || failed=1
-        else
-            curl -s -o "$out_dir-temp/$iterfile" "$file_url" || failed=1
-        fi
-        if [ "$failed" -eq 1 ]; then
-            echo "Failed to download $file_url" >&2
-            rm -rf "$out_dir-temp"
-            exit 1
-        fi
-    done
-
-    if (cd "$out_dir-temp" && ! sha256sum --quiet -c dist.tar.gz.sha256); then
-        echo "Checksum mismatch on downloaded UI files." >&2
-        rm -rf "$out_dir-temp"
-        exit 1
+    ui_tgz_url="https://github.com/ggml-org/llama.cpp/releases/download/b$build/llama-b$build-ui.tar.gz"
+    if [ -e /usr/bin/wget ]; then
+        wget -q -O "$out_dir-temp/llama-b$build-ui.tar.gz" "$ui_tgz_url"
+    else
+        curl -s -o "$out_dir-temp/llama-b$build-ui.tar.gz" "$ui_tgz_url"
     fi
 
-    tar -C "$out_dir-temp" -xaf "$out_dir-temp/dist.tar.gz"
-    rm -f "$out_dir-temp"/dist.tar.gz*
+    tar -C "$out_dir-temp" --strip-components=1 -xaf "$out_dir-temp/llama-b$build-ui.tar.gz"
+    rm -f "$out_dir-temp/llama-b$build-ui.tar.gz"
     mv "$out_dir-temp" "$out_dir"
 
     umask "$old_umask"
-    echo "UI for llama.cpp b$build downloaded successfully."
+    echo "UI for llama.cpp b$upbuild downloaded successfully."
 
     echo "Configuring llama-server to use the upstream UI by default."
     update_default_ui_link "$out_dir"

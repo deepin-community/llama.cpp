@@ -5,20 +5,20 @@ Subject: Dynamically load WebUI, if available
 Forwarded: not-needed
 Last-Updated: 2026-06-23
 ---
- tools/server/server-http.cpp | 190 ++++++++++++++++++++++++++++++++++++++-----
- 1 file changed, 169 insertions(+), 21 deletions(-)
+ tools/server/server-http.cpp | 165 ++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 154 insertions(+), 11 deletions(-)
 
 diff --git a/tools/server/server-http.cpp b/tools/server/server-http.cpp
-index bb88dda..ce4bd32 100644
+index 41bf26a..4d18b36 100644
 --- a/tools/server/server-http.cpp
 +++ b/tools/server/server-http.cpp
-@@ -7,11 +7,19 @@
- 
+@@ -7,14 +7,20 @@
  #include <cpp-httplib/httplib.h>
  
-+#include <algorithm>
+ #include <algorithm>
 +#include <cstdint>
-+#include <cstdio>
+ #include <cctype>
+ #include <cstdio>
 +#include <cstdlib>
 +#include <filesystem>
 +#include <fstream>
@@ -28,11 +28,12 @@ index bb88dda..ce4bd32 100644
  #include <string>
 +#include <system_error>
  #include <thread>
+ #include <mutex>
 +#include <vector>
  
  //
  // HTTP implementation using cpp-httplib
-@@ -76,6 +84,133 @@ struct gcp_params {
+@@ -195,6 +201,133 @@ struct gcp_params {
      }
  };
  
@@ -166,49 +167,17 @@ index bb88dda..ce4bd32 100644
  bool server_http_context::init(const common_params & params) {
      const gcp_params gcp;
  
-@@ -184,7 +319,8 @@ bool server_http_context::init(const common_params & params) {
-             "/v1/models",
-             "/",
-         };
+@@ -328,7 +461,8 @@ bool server_http_context::init_listener(const common_params & params) {
+     // Frontend paths - all embedded UI assets
+     static const std::unordered_set<std::string> frontend_paths = []() {
+         std::unordered_set<std::string> paths { "/" };
 -        for (const llama_ui_asset & a : llama_ui_get_assets()) {
 +        // Debian-specific: assets are loaded from disk instead of embedded
 +        for (const llama_ui_asset & a : llama_ui_get_assets_local()) {
-             endpoints.insert("/" + a.name);
+             paths.insert("/" + a.name);
          }
-         return endpoints;
-@@ -239,18 +375,21 @@ bool server_http_context::init(const common_params & params) {
- 
-     auto middleware_server_state = [this](const httplib::Request & req, httplib::Response & res) {
-         if (!is_ready.load()) {
--#if defined(LLAMA_UI_HAS_ASSETS)
--            if (const auto tmp = string_split<std::string>(req.path, '.');
--                req.path == "/" || (!tmp.empty() && tmp.back() == "html")) {
--                if (const llama_ui_asset * a = llama_ui_find_asset("loading.html")) {
--                    res.status = 503;
--                    res.set_content(reinterpret_cast<const char*>(a->data), a->size, "text/html; charset=utf-8");
--                    return false;
-+            // Debian-specific
-+            if (llama_ui_get_assets_local().size() > 0) {
-+                if (const auto tmp = string_split<std::string>(req.path, '.');
-+                    req.path == "/" || (!tmp.empty() && tmp.back() == "html")) {
-+                    // Debian-specific: assets are loaded from disk instead of embedded
-+                    if (const llama_ui_asset * a = llama_ui_find_asset_local("loading.html")) {
-+                        res.status = 503;
-+                        res.set_content(reinterpret_cast<const char*>(a->data), a->size, "text/html; charset=utf-8");
-+                        return false;
-+                    }
-                 }
-+            } else {
-+                (void)req;
-             }
--#else
--            (void)req;
--#endif
-+
-             // no endpoints are allowed to be accessed when the server is not ready
-             // this is to prevent any data races or inconsistent states
-             res.status = 503;
-@@ -319,13 +458,14 @@ bool server_http_context::init(const common_params & params) {
+         return paths;
+@@ -508,13 +642,14 @@ bool server_http_context::init_listener(const common_params & params) {
                  SRV_ERR("static assets path not found: %s\n", params.public_path.c_str());
                  return false;
              }
@@ -229,7 +198,7 @@ index bb88dda..ce4bd32 100644
                  if (req.get_header_value("Accept-Encoding").find("gzip") == std::string::npos) {
                      res.status = 415; // unsupported media type
                      res.set_content("Error: gzip is not supported by this browser", "text/plain");
-@@ -341,7 +481,8 @@ bool server_http_context::init(const common_params & params) {
+@@ -537,7 +672,8 @@ bool server_http_context::init_listener(const common_params & params) {
                      if (!handle_gzip_header(req, res)) {
                          return true; // returns error message
                      }
@@ -239,7 +208,7 @@ index bb88dda..ce4bd32 100644
                      if (!a) { res.status = 404; return false; }
                      res.set_header("ETag", a->etag);
                      if (const std::string & inm = req.get_header_value("If-None-Match");
-@@ -364,7 +505,8 @@ bool server_http_context::init(const common_params & params) {
+@@ -562,7 +698,8 @@ bool server_http_context::init_listener(const common_params & params) {
                      if (!handle_gzip_header(req, res)) {
                          return true; // returns error message
                      }
@@ -249,7 +218,7 @@ index bb88dda..ce4bd32 100644
                      if (!a) {
                          res.status = 404;
                          return false;
-@@ -389,7 +531,8 @@ bool server_http_context::init(const common_params & params) {
+@@ -588,7 +725,8 @@ bool server_http_context::init_listener(const common_params & params) {
                  "build.json"
              };
  
@@ -259,7 +228,7 @@ index bb88dda..ce4bd32 100644
                  if (a.name == "index.html") continue;  // served at "/" and "/index.html" above
                  if (no_cache_names.count(a.name)) {
                      SRV_DBG("serve nocache for %s\n", a.name.c_str());
-@@ -399,7 +542,12 @@ bool server_http_context::init(const common_params & params) {
+@@ -598,7 +736,12 @@ bool server_http_context::init_listener(const common_params & params) {
                  }
              }
  
@@ -272,4 +241,4 @@ index bb88dda..ce4bd32 100644
 +            }
          }
      }
-     return true;
+ 
