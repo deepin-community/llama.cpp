@@ -1,7 +1,8 @@
 Source: llama.cpp
 Section: science
 Maintainer: Debian Deep Learning Team <debian-ai@lists.debian.org>
-Uploaders: Christian Kastner <ckk@debian.org>
+Uploaders: Christian Kastner <ckk@debian.org>,
+           Mathieu Baudier <mbaudier@argeo.org>,
 Standards-Version: 4.7.4
 Vcs-Browser: https://salsa.debian.org/deeplearning-team/llama.cpp
 Vcs-Git: https://salsa.debian.org/deeplearning-team/llama.cpp.git
@@ -13,7 +14,7 @@ Build-Depends: dh-sequence-bash-completion,
                debhelper-compat (= 13),
                help2man,
                libssl-dev,
-               libggml-dev (>= 0.16.0),
+               libggml-dev (>= 1.2.0),
                pkgconf,
                po-debconf,
 Build-Depends-Indep: dh-sequence-python3,
@@ -32,6 +33,7 @@ Multi-Arch: foreign
 Depends: llama.cpp-tools,
          ${misc:Depends},
 Recommends: llama.cpp-tools-extra,
+            llama.cpp-services,
             python3-gguf,
 Suggests: llama.cpp-examples
 Description: LLM inference in C/C++ - metapackage
@@ -57,7 +59,7 @@ Description: LLM inference in C/C++ - metapackage
  This is a metapackage that either depends on all of the relevant binary
  packages.
 
-Package: libllama0
+Package: libllama1
 Section: libs
 Architecture: any
 Multi-Arch: same
@@ -93,8 +95,8 @@ Package: libllama-dev
 Section: libdevel
 Architecture: any
 Multi-Arch: same
-Depends: libllama0 (= ${binary:Version}),
-         libggml-dev (>= 0.16.0),
+Depends: libllama1 (= ${binary:Version}),
+         libggml-dev (>= 1.1.1),
          ${misc:Depends},
 Breaks: llama.cpp (<< 5882+dfsg-3~exp1)
 Replaces: llama.cpp (<< 5882+dfsg-3~exp1)
@@ -125,7 +127,7 @@ Description: LLM inference in C/C++ - headers and development files
 Package: llama.cpp-tools
 Architecture: any
 Multi-Arch: foreign
-Depends: libllama0 (= ${binary:Version}),
+Depends: libllama1 (= ${binary:Version}),
          debconf,
          wget | curl,
          ${misc:Depends},
@@ -187,6 +189,73 @@ Description: LLM inference in C/C++ - extra utilities
  This package contains all tools that are not already shipped in package
  llama.cpp-tools.
 
+Package: llama.cpp-tools-conversion
+Architecture: all
+Depends: python3,
+         python3-gguf (= ${binary:Version}),
+         python3-huggingface-hub,
+         python3-numpy,
+         python3-protobuf,
+         python3-transformers,
+         python3-torch,
+         python3-sentencepiece,
+         python3-mistral-common,
+         ${misc:Depends},
+         ${python3:Depends},
+Description: LLM inference in C/C++ - GGUF conversion utilities
+ The main goal of llama.cpp is to enable LLM inference with minimal setup and
+ state-of-the-art performance on a wide range of hardware - locally and in the
+ cloud.
+ .
+  * Plain C/C++ implementation without any dependencies
+  * Apple silicon is a first-class citizen - optimized via ARM NEON, Accelerate
+    and Metal frameworks
+  * AVX, AVX2, AVX512 and AMX support for x86 architectures
+  * 1.5-bit, 2-bit, 3-bit, 4-bit, 5-bit, 6-bit, and 8-bit integer quantization
+    for faster inference and reduced memory use
+  * Custom CUDA kernels for running LLMs on NVIDIA GPUs (support for AMD GPUs
+    via HIP and Moore Threads MTT GPUs via MUSA)
+  * Vulkan and SYCL backend support
+  * CPU+GPU hybrid inference to partially accelerate models larger than the
+    total VRAM capacity
+ .
+ The compute functionality is provided by ggml. By default, ggml's CPU backend
+ is installed, but there are many other backends for CPUs and GPUs.
+ .
+ This package contains the Python conversion scripts to the GGUF format
+ from the safetensors format in which the reference versions of machine learning 
+ models are usually provided.
+
+Package: llama.cpp-services
+Architecture: all
+Depends: llama.cpp-tools (>= ${source:Version}~),
+         llama.cpp-tools (<< ${source:Version}.1~),
+         ${misc:Depends},
+Breaks: llama.cpp-tools (<< 10192+dfsg-1~exp1)
+Replaces: llama.cpp-tools (<< 10192+dfsg-1~exp1)
+Description: LLM inference in C/C++ - systemd service files for utilities
+ The main goal of llama.cpp is to enable LLM inference with minimal setup and
+ state-of-the-art performance on a wide range of hardware - locally and in the
+ cloud.
+ .
+  * Plain C/C++ implementation without any dependencies
+  * Apple silicon is a first-class citizen - optimized via ARM NEON, Accelerate
+    and Metal frameworks
+  * AVX, AVX2, AVX512 and AMX support for x86 architectures
+  * 1.5-bit, 2-bit, 3-bit, 4-bit, 5-bit, 6-bit, and 8-bit integer quantization
+    for faster inference and reduced memory use
+  * Custom CUDA kernels for running LLMs on NVIDIA GPUs (support for AMD GPUs
+    via HIP and Moore Threads MTT GPUs via MUSA)
+  * Vulkan and SYCL backend support
+  * CPU+GPU hybrid inference to partially accelerate models larger than the
+    total VRAM capacity
+ .
+ The compute functionality is provided by ggml. By default, ggml's CPU backend
+ is installed, but there are many other backends for CPUs and GPUs.
+ .
+ This package ships systemd service files for some of the utilities. Currently,
+ only llama-server is supported.
+
 Package: llama.cpp-examples
 Architecture: any
 Multi-Arch: foreign
@@ -220,7 +289,7 @@ Description: LLM inference in C/C++ - example programs
 Package: llama.cpp-tests
 Architecture: any
 Multi-Arch: foreign
-Depends: libllama0 (= ${binary:Version}),
+Depends: libllama1 (= ${binary:Version}),
          ${misc:Depends},
          ${shlibs:Depends},
 Breaks: llama.cpp (<< 5882+dfsg-3~exp1)

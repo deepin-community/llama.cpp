@@ -1,8 +1,329 @@
-llama.cpp (9951+dfsg-1deepin1) unstable; urgency=medium
+llama.cpp (1:1.1.1+dfsg-1deepin1) unstable; urgency=medium
 
   * fix sysusers
 
- -- Chang Yang <yangchang@deepin.org>  Wed, 15 Jul 2026 14:02:08 +0800
+ -- Chang Yang <yangchang@deepin.org>  Fri, 18 Dec 2026 16:22:45 +0800
+
+llama.cpp (1:1.1.1+dfsg-1) unstable; urgency=medium
+
+  [ Christian Kastner ]
+  * cut-bpo-prerelease.sh updates from ggml
+    - Rename WORKDIR to SALSA_WORKDIR
+    - Add option parsing
+    - Make script usable outside of Salsa
+    - Move script to d/scripts
+
+  [ Mathieu Baudier ]
+  * New upstream version 1.1.1+dfsg
+    - Refresh patches
+  * Bump ggml dependency to 1.2.0
+
+ -- Mathieu Baudier <mbaudier@argeo.org>  Sat, 05 Dec 2026 12:51:40 +0100
+
+llama.cpp (1:1.1.0+dfsg-2) unstable; urgency=medium
+
+  * libllama1.symbols: Drop stray Debian revision
+
+ -- Christian Kastner <ckk@debian.org>  Sat, 28 Nov 2026 13:18:32 +0100
+
+llama.cpp (1:1.1.0+dfsg-1) unstable; urgency=medium
+
+  [ Christian Kastner ]
+  * New upstream version 1.1.0+dfsg
+    - Includes a fixe for CVE-2026-134540. (Closes: #1155143)
+    - Includes a fixe for CVE-2026-133710. (Closes: #1155144)
+    - Refresh patches
+  * d/copyright: Update Files-Excluded for moved files
+  * Bump ggml dependency to 1.1.1
+  * Install new tests:
+    - test-backend-sched
+    - test-quantize-target
+    - test-sleep
+  * Update libllama1.symbols with new symbols
+  * autopkgtest: Skip two tests requiring unavailable files
+
+  [ Camaleón ]
+  * Add Spanish debconf translations (Closes: #1150368)
+
+  [ Paulo Henrique de Lima Santana ]
+  * Add Brazilian Portuguese debconf translations (Closes: #1154606)
+
+ -- Christian Kastner <ckk@debian.org>  Fri, 27 Nov 2026 23:37:54 +0100
+
+llama.cpp (1:1.0.0+dfsg-1) unstable; urgency=medium
+
+  * Upload to unstable.
+
+ -- Christian Kastner <ckk@debian.org>  Mon, 23 Nov 2026 21:06:29 +0100
+
+llama.cpp (1:1.0.0+dfsg-1~exp1) experimental; urgency=medium
+
+  [ Christian Kastner ]
+  * New upstream version 1.0.0+dfsg
+    - Refresh patches
+    - Replace patch for test-backend-tensor compile issue
+    - New tests
+      + test-kv-cache
+      + test-llama-map
+  * Rename libllama0 to libllama1
+  * Bump ggml dependency to 1.0.0
+  * Remove dropped symbols from libllama1.symbols (triggering SOVER bump)
+  * Add newly appeared symbols to libllama1.symbols
+
+  [ Dylan Aïssi ]
+  * Fix typo: SECRUITY.md to SECURITY.md, breaking symlinks to docs
+  
+  [ Mathieu Baudier ]
+  * Introduce llama.cpp-tools-conversion package, with the Python scripts used
+    to convert machine learning models from the safetensors to the GGUF format
+  * Add missing manual pages
+
+ -- Christian Kastner <ckk@debian.org>  Mon, 23 Nov 2026 21:06:20 +0100
+
+llama.cpp (1:0.9.0+dfsg-1) unstable; urgency=medium
+
+  * New upstream version 0.9.0+dfsg
+   - Refresh patches
+  * Bump ggml dependency to 0.29.0
+  * Disable test-backend-tensor
+  * Add new test-fp8 to llama.cpp-tests (skipped in autopkgtest)
+  * Update libllama0.symbols with new symbols
+
+ -- Mathieu Baudier <mbaudier@argeo.org>  Sun, 15 Nov 2026 12:23:45 +0100
+
+llama.cpp (1:0.8.0+dfsg-1) unstable; urgency=medium
+
+  * New upstream version 0.8.0+dfsg
+    - Refresh patches
+  * Bump ggml dependency to 0.28.0
+  * llama.cpp-tests: Install tests by name
+  * Update libllama0.symbols with new symbols
+  * CI: Add script for automatically generating bpo pre-releases
+  * CI: Add pipeline for cutting bpo pre-releases
+  * autopkgtest: Skip test-speculative-rejection-sampling, requires model
+
+ -- Christian Kastner <ckk@debian.org>  Mon, 02 Nov 2026 08:19:42 +0100
+
+llama.cpp (1:0.7.0+dfsg-2) unstable; urgency=medium
+
+  * autopkgtest
+    - Skip test-llama-context, requires model
+    - Remove obsolete tests from skip list
+
+ -- Christian Kastner <ckk@debian.org>  Mon, 19 Oct 2026 17:30:40 +0200
+
+llama.cpp (1:0.7.0+dfsg-1) unstable; urgency=medium
+
+  * New upstream version 0.7.0+dfsg
+    - Refresh patches
+  * Bump ggml dependency to 0.27.0
+  * Update libllama0.symbols with new symbols
+
+ -- Christian Kastner <ckk@debian.org>  Fri, 16 Oct 2026 08:23:08 +0200
+
+llama.cpp (1:0.6.0+dfsg-2) unstable; urgency=medium
+
+  * docs: Don't compress SECURITY.md, breaks symlinks
+
+ -- Christian Kastner <ckk@debian.org>  Fri, 09 Oct 2026 20:10:48 +0200
+
+llama.cpp (1:0.6.0+dfsg-1) unstable; urgency=medium
+
+  * New upstream version 0.6.0+dfsg
+    - Refresh patches
+  * Bump ggml dependency to 0.26.0
+  * Update libllama0.symbols with new symbols
+  * Add a README.Debian.security
+    Point to upstream's SECURITY.md guide for secure use. Highlight that
+    upstream has disclaimed security support for all utilities (as opposed
+    to the libraries).
+  * Ship upstream's SECURITY.md in doc/
+
+ -- Christian Kastner <ckk@debian.org>  Fri, 09 Oct 2026 07:31:18 +0200
+
+llama.cpp (1:0.5.0+dfsg-2) unstable; urgency=medium
+
+  [ Igor Luppi ]
+  * d/tests/control: restrict backend-hip test to amd64
+    ggml no longer builds libggml0-backend-hip on arm64, so the test dependencies
+    are not installable there. (LP: #2167828)
+
+ -- Christian Kastner <ckk@debian.org>  Thu, 24 Sep 2026 19:39:02 +0200
+
+llama.cpp (1:0.5.0+dfsg-1) unstable; urgency=medium
+
+  [ Dylan Aïssi ]
+  * Switch LLAMA_BUILD_IS_DEV to OFF
+
+  [ Christian Kastner ]
+  * New upstream version 0.5.0+dfsg
+    - Refresh patches
+  * Update libllama0.symbols with new symbols
+  * Bump ggml dependency to 0.5.0
+
+ -- Christian Kastner <ckk@debian.org>  Thu, 24 Sep 2026 07:10:02 +0200
+
+llama.cpp (1:0.4.1+dfsg-1) unstable; urgency=medium
+
+  * New upstream version 0.4.1+dfsg
+    - Refresh patches
+  * Bump ggml dependency to 0.24.0
+  * autopkgtest: skip test-fusion, requires device
+
+ -- Christian Kastner <ckk@debian.org>  Mon, 14 Sep 2026 21:05:08 +0200
+
+llama.cpp (1:0.4.0+dfsg-1) unstable; urgency=medium
+
+  * New upstream version 0.4.0+dfsg
+    - Refresh patches
+    - Upstream removed binaries (from llama.cpp-tools-extra)
+      + llama-debug-template-parser
+      + llama-template-analysis
+  * Update libllama0.symbols with new symbols
+  * Bump ggml dependency to 0.23.0
+
+ -- Christian Kastner <ckk@debian.org>  Sat, 05 Sep 2026 21:09:23 +0200
+
+llama.cpp (1:0.2.0+dfsg1-1) unstable; urgency=medium
+
+  * Upload to unstable.
+
+ -- Christian Kastner <ckk@debian.org>  Sun, 23 Aug 2026 09:06:00 +0200
+
+llama.cpp (1:0.2.0+dfsg1-1~exp1) experimental; urgency=medium
+
+  * New upstream version 0.2.0+dfsg1
+    - Refresh patches
+  * d/watch: Add script to download and inject build number
+  * Install nightly-tag.txt to doc
+  * Set LLAMA_BUILD_NUMBER from nightly-tag.txt
+  * postinst: Grab build number from nightly-tag.txt
+  * Switch UI download URL to GitHub
+  * d/libggml0.symbols:
+    - Fix symbol version number (missing +dfsg suffix) of previous upload
+    - Add new symbols from 0.2.0
+  * Fix spelling of DPKG_GENSYMBOLS_CHECK_LEVEL in d/rules
+
+ -- Christian Kastner <ckk@debian.org>  Sat, 22 Aug 2026 17:09:43 +0200
+
+llama.cpp (1:0.1.2+dfsg-1~exp1) experimental; urgency=medium
+
+  [ Christian Kastner ]
+  * New upstream version 0.1.2+dfsg
+    - Upstream introduced semantic versioning
+    - libllama0 is a public library now
+    - Drop cmake-Install-libs-to-private-directories.patch
+    - Update cmake-Install-impls-to-private-directories.patch
+    - Refresh patches
+  * Introduce epoch to version number because of versioning scheme changed
+    upstream
+  * Update *.install locations for the now public library
+  * Switch d/watch to track vX.Y.Z releases
+  * Initialize d/libllama0.symbols
+  * d/rules:
+    - Set DPKG_SYMBOLS_CHECK_LEVEL to 4
+    - Stop setting LLAMA_BUILD_NUMBER
+    - Update LD_LIBRARY_PATH for split library locations
+  * Add NEWs entry announcing that the library is now public
+  * Update d/copyright
+
+  [ Mathieu Baudier ]
+  * Bump ggml dependency to 0.20.0
+    This was included in the previous release, but ckk forgot to update the
+    changelog
+
+ -- Christian Kastner <ckk@debian.org>  Thu, 20 Aug 2026 14:03:50 +0200
+
+llama.cpp (10438+dfsg-1) unstable; urgency=medium
+
+  * New upstream version 10438+dfsg
+  * Drop SOVER patch as SOVER is now set upstream
+
+ -- Mathieu Baudier <mbaudier@argeo.org>  Sat, 15 Aug 2026 11:00:21 +0200
+
+llama.cpp (10344+dfsg-1) unstable; urgency=medium
+
+  * New upstream version 10344+dfsg
+    - Refresh patches
+  * Bump ggml dependency to 0.19.0
+
+ -- Christian Kastner <ckk@debian.org>  Mon, 10 Aug 2026 22:17:15 +0200
+
+llama.cpp (10271+dfsg-1) unstable; urgency=medium
+
+  * New upstream version 10271+dfsg
+    - Refresh patches
+  * autopkgtest: Skip test-model-resolution, needs models
+  * Fix spelling of patch tag
+
+ -- Christian Kastner <ckk@debian.org>  Tue, 04 Aug 2026 22:45:28 +0200
+
+llama.cpp (10192+dfsg-2) unstable; urgency=medium
+
+  * Upload to unstable.
+
+ -- Christian Kastner <ckk@debian.org>  Fri, 31 Jul 2026 19:09:16 +0200
+
+llama.cpp (10192+dfsg-2~exp1) experimental; urgency=medium
+
+  * Factor out systemd services into their own package.
+    This keeps dependencies of llama.cpp-tools lean.
+  * Document one missing copyright attribution for Intel
+
+ -- Christian Kastner <ckk@debian.org>  Fri, 31 Jul 2026 10:28:52 +0200
+
+llama.cpp (10192+dfsg-1) unstable; urgency=medium
+
+  * New upstream version 10192+dfsg
+    - Refresh patches
+  * Bump ggml dependency to 0.18.0
+
+ -- Christian Kastner <ckk@debian.org>  Thu, 30 Jul 2026 16:05:15 +0200
+
+llama.cpp (10108+dfsg1-2) unstable; urgency=medium
+
+  * Drop Flush-the-log-before-exiting.patch, included upstream
+  * Install private Python module needed by some scripts
+  * Add Update-scripts-for-private-module-location.patch (Closes: #1142819)
+  * Enable downloading most recent WebUI instead of exact match
+    (Closes: #1142822)
+  * Add autopkgtest for web UI download
+
+ -- Christian Kastner <ckk@debian.org>  Sun, 26 Jul 2026 20:43:37 +0200
+
+llama.cpp (10108+dfsg1-1) unstable; urgency=medium
+
+  * Bump ggml dependency to 0.17.0
+    Fixes a FTBFS
+  * Exclude vendored JS libs to simplify d/copyright
+  * Drop no longer used license from d/copyright
+
+ -- Christian Kastner <ckk@debian.org>  Sat, 25 Jul 2026 22:28:19 +0200
+
+llama.cpp (10108+dfsg-1) unstable; urgency=medium
+
+  * New upstream version 10108+dfsg
+    - Drop Modify-tests-for-non-embedded-ggml-use.patch, included upstream
+    - Refresh patches
+
+ -- Christian Kastner <ckk@debian.org>  Fri, 24 Jul 2026 10:01:46 +0200
+
+llama.cpp (9951+dfsg-3) unstable; urgency=medium
+
+  [ Mathieu Baudier ]
+  * Fix man pages generation (Closes: #1126513)
+
+  [ Christian Kastner ]
+  * Add Mathieu to Uploaders.
+
+ -- Mathieu Baudier <mbaudier@argeo.org>  Wed, 15 Jul 2026 15:43:21 +0000
+
+llama.cpp (9951+dfsg-2) unstable; urgency=medium
+
+  * autopkgtest: Skip test requiring network connection.
+    Identified by Anshul Singh in LP#2157811
+
+ -- Christian Kastner <ckk@debian.org>  Tue, 14 Jul 2026 16:36:37 +0200
 
 llama.cpp (9951+dfsg-1) unstable; urgency=medium
 

@@ -1,0 +1,20 @@
+Using llama.cpp securely
+========================
+
+Upstream currently disclaims security for all utilities, notably llama-server
+and ggml-rpc-server. Do **NOT** use these utilities outside of secure and
+isolated environments.
+
+The utilitie are installed via llama.cpp-tools* and llama.cpp-examples*
+packages.
+
+Upstream maintains a more comprehensive security guide in SECURITY.md, which
+can be found in
+
+    /usr/share/libllama1/doc/SECURITY.md
+
+resp.
+
+    /usr/share/<package>/doc/SECURITY.md
+
+for any binary package built by src:llama.cpp.

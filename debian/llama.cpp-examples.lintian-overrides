@@ -1,2 +1,5 @@
 # libllama is not yet stable, so it is installed to a private directory
 llama.cpp-examples: custom-library-search-path RUNPATH /usr/lib/*/llama [usr/bin/*]
+
+llama.cpp-examples: no-manual-page [usr/bin/llama-gen-docs]
+llama.cpp-examples: no-manual-page [usr/bin/llama-lookup-merge]

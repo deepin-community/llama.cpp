@@ -9,18 +9,56 @@ objects private.
 
 Forwarded: not-needed
 ---
- tools/batched-bench/CMakeLists.txt | 2 +-
- tools/cli/CMakeLists.txt           | 2 +-
- tools/completion/CMakeLists.txt    | 2 +-
- tools/fit-params/CMakeLists.txt    | 2 +-
- tools/llama-bench/CMakeLists.txt   | 2 +-
- tools/perplexity/CMakeLists.txt    | 2 +-
- tools/quantize/CMakeLists.txt      | 2 +-
- tools/server/CMakeLists.txt        | 2 +-
- 8 files changed, 8 insertions(+), 8 deletions(-)
+ CMakeLists.txt                     | 19 ++++++++++++-------
+ tools/batched-bench/CMakeLists.txt |  2 +-
+ tools/cli/CMakeLists.txt           |  2 +-
+ tools/completion/CMakeLists.txt    |  2 +-
+ tools/fit-params/CMakeLists.txt    |  2 +-
+ tools/llama-bench/CMakeLists.txt   |  2 +-
+ tools/perplexity/CMakeLists.txt    |  2 +-
+ tools/quantize/CMakeLists.txt      |  2 +-
+ tools/server/CMakeLists.txt        |  2 +-
+ 9 files changed, 20 insertions(+), 15 deletions(-)
 
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index c461e14..9575149 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -226,6 +226,18 @@ if (NOT TARGET ggml AND NOT LLAMA_USE_SYSTEM_GGML)
+     # ... otherwise assume ggml is added by a parent CMakeLists.txt
+ endif()
+ 
++#
++# Define destinations
++#
++
++include(GNUInstallDirs)
++include(CMakePackageConfigHelpers)
++
++set(LLAMA_INCLUDE_INSTALL_DIR     ${CMAKE_INSTALL_INCLUDEDIR}    CACHE PATH "Location of header  files")
++set(LLAMA_LIB_INSTALL_DIR         ${CMAKE_INSTALL_LIBDIR}        CACHE PATH "Location of library files")
++set(LLAMA_PRIVATE_LIB_INSTALL_DIR ${CMAKE_INSTALL_LIBDIR}/llama  CACHE PATH "Location of private library files")
++set(LLAMA_BIN_INSTALL_DIR         ${CMAKE_INSTALL_BINDIR}        CACHE PATH "Location of binary  files")
++
+ #
+ # build the library
+ #
+@@ -276,13 +288,6 @@ llama_apply_app_manifests()
+ # install
+ #
+ 
+-include(GNUInstallDirs)
+-include(CMakePackageConfigHelpers)
+-
+-set(LLAMA_INCLUDE_INSTALL_DIR ${CMAKE_INSTALL_INCLUDEDIR} CACHE PATH "Location of header  files")
+-set(LLAMA_LIB_INSTALL_DIR     ${CMAKE_INSTALL_LIBDIR}     CACHE PATH "Location of library files")
+-set(LLAMA_BIN_INSTALL_DIR     ${CMAKE_INSTALL_BINDIR}     CACHE PATH "Location of binary  files")
+-
+ set(LLAMA_PUBLIC_HEADERS
+     ${CMAKE_CURRENT_SOURCE_DIR}/include/llama.h
+     ${CMAKE_CURRENT_SOURCE_DIR}/include/llama-cpp.h)
 diff --git a/tools/batched-bench/CMakeLists.txt b/tools/batched-bench/CMakeLists.txt
-index f6ed257..65df609 100644
+index f6ed257..afa419b 100644
 --- a/tools/batched-bench/CMakeLists.txt
 +++ b/tools/batched-bench/CMakeLists.txt
 @@ -9,7 +9,7 @@ target_include_directories(${TARGET} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
@@ -28,12 +66,12 @@ index f6ed257..65df609 100644
  
  if(LLAMA_TOOLS_INSTALL)
 -    install(TARGETS ${TARGET} LIBRARY)
-+    install(TARGETS ${TARGET} LIBRARY DESTINATION ${LLAMA_LIB_INSTALL_DIR})
++    install(TARGETS ${TARGET} LIBRARY DESTINATION ${LLAMA_PRIVATE_LIB_INSTALL_DIR})
  endif()
  
  # llama-batched-bench executable
 diff --git a/tools/cli/CMakeLists.txt b/tools/cli/CMakeLists.txt
-index 8449cdb..207ca47 100644
+index 8449cdb..831e68f 100644
 --- a/tools/cli/CMakeLists.txt
 +++ b/tools/cli/CMakeLists.txt
 @@ -11,7 +11,7 @@ target_include_directories(${TARGET} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} ../serve
@@ -41,12 +79,12 @@ index 8449cdb..207ca47 100644
  
  if(LLAMA_TOOLS_INSTALL)
 -    install(TARGETS ${TARGET} LIBRARY)
-+    install(TARGETS ${TARGET} LIBRARY DESTINATION ${LLAMA_LIB_INSTALL_DIR})
++    install(TARGETS ${TARGET} LIBRARY DESTINATION ${LLAMA_PRIVATE_LIB_INSTALL_DIR})
  endif()
  
  # llama-cli executable
 diff --git a/tools/completion/CMakeLists.txt b/tools/completion/CMakeLists.txt
-index a310251..3217f99 100644
+index a310251..868e4b7 100644
 --- a/tools/completion/CMakeLists.txt
 +++ b/tools/completion/CMakeLists.txt
 @@ -9,7 +9,7 @@ target_include_directories(${TARGET} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
@@ -54,12 +92,12 @@ index a310251..3217f99 100644
  
  if(LLAMA_TOOLS_INSTALL)
 -    install(TARGETS ${TARGET} LIBRARY)
-+    install(TARGETS ${TARGET} LIBRARY DESTINATION ${LLAMA_LIB_INSTALL_DIR})
++    install(TARGETS ${TARGET} LIBRARY DESTINATION ${LLAMA_PRIVATE_LIB_INSTALL_DIR})
  endif()
  
  # llama-completion executable
 diff --git a/tools/fit-params/CMakeLists.txt b/tools/fit-params/CMakeLists.txt
-index 8acdaef..32a2937 100644
+index 8acdaef..375831e 100644
 --- a/tools/fit-params/CMakeLists.txt
 +++ b/tools/fit-params/CMakeLists.txt
 @@ -9,7 +9,7 @@ target_include_directories(${TARGET} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
@@ -67,12 +105,12 @@ index 8acdaef..32a2937 100644
  
  if(LLAMA_TOOLS_INSTALL)
 -    install(TARGETS ${TARGET} LIBRARY)
-+    install(TARGETS ${TARGET} LIBRARY DESTINATION ${LLAMA_LIB_INSTALL_DIR})
++    install(TARGETS ${TARGET} LIBRARY DESTINATION ${LLAMA_PRIVATE_LIB_INSTALL_DIR})
  endif()
  
  # llama-fit-params executable
 diff --git a/tools/llama-bench/CMakeLists.txt b/tools/llama-bench/CMakeLists.txt
-index b1c35ee..8ff8001 100644
+index b1c35ee..3462ba0 100644
 --- a/tools/llama-bench/CMakeLists.txt
 +++ b/tools/llama-bench/CMakeLists.txt
 @@ -9,7 +9,7 @@ target_include_directories(${TARGET} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
@@ -80,12 +118,12 @@ index b1c35ee..8ff8001 100644
  
  if(LLAMA_TOOLS_INSTALL)
 -    install(TARGETS ${TARGET} LIBRARY)
-+    install(TARGETS ${TARGET} LIBRARY DESTINATION ${LLAMA_LIB_INSTALL_DIR})
++    install(TARGETS ${TARGET} LIBRARY DESTINATION ${LLAMA_PRIVATE_LIB_INSTALL_DIR})
  endif()
  
  # llama-bench executable
 diff --git a/tools/perplexity/CMakeLists.txt b/tools/perplexity/CMakeLists.txt
-index 0eee9ac..cd13b6d 100644
+index 0eee9ac..51faabd 100644
 --- a/tools/perplexity/CMakeLists.txt
 +++ b/tools/perplexity/CMakeLists.txt
 @@ -9,7 +9,7 @@ target_include_directories(${TARGET} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
@@ -93,12 +131,12 @@ index 0eee9ac..cd13b6d 100644
  
  if(LLAMA_TOOLS_INSTALL)
 -    install(TARGETS ${TARGET} LIBRARY)
-+    install(TARGETS ${TARGET} LIBRARY DESTINATION ${LLAMA_LIB_INSTALL_DIR})
++    install(TARGETS ${TARGET} LIBRARY DESTINATION ${LLAMA_PRIVATE_LIB_INSTALL_DIR})
  endif()
  
  # llama-perplexity executable
 diff --git a/tools/quantize/CMakeLists.txt b/tools/quantize/CMakeLists.txt
-index eead4c8..7499ee4 100644
+index eead4c8..5a841fb 100644
 --- a/tools/quantize/CMakeLists.txt
 +++ b/tools/quantize/CMakeLists.txt
 @@ -9,7 +9,7 @@ target_include_directories(${TARGET} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
@@ -106,20 +144,20 @@ index eead4c8..7499ee4 100644
  
  if(LLAMA_TOOLS_INSTALL)
 -    install(TARGETS ${TARGET} LIBRARY)
-+    install(TARGETS ${TARGET} LIBRARY DESTINATION ${LLAMA_LIB_INSTALL_DIR})
++    install(TARGETS ${TARGET} LIBRARY DESTINATION ${LLAMA_PRIVATE_LIB_INSTALL_DIR})
  endif()
  
  # llama-quantize executable
 diff --git a/tools/server/CMakeLists.txt b/tools/server/CMakeLists.txt
-index b5c4088..90f8ba0 100644
+index 9f9393f..e559ccf 100644
 --- a/tools/server/CMakeLists.txt
 +++ b/tools/server/CMakeLists.txt
-@@ -49,7 +49,7 @@ target_include_directories(${TARGET} PRIVATE ../mtmd ${CMAKE_SOURCE_DIR})
- target_link_libraries(${TARGET} PUBLIC server-context llama-ui cpp-httplib ${CMAKE_THREAD_LIBS_INIT})
+@@ -64,7 +64,7 @@ target_link_libraries(${TARGET} PUBLIC server-context llama-ui cpp-httplib ${CMA
+ add_dependencies(${TARGET} llama-ui-assets)
  
  if(LLAMA_TOOLS_INSTALL)
 -    install(TARGETS ${TARGET} LIBRARY)
-+    install(TARGETS ${TARGET} LIBRARY DESTINATION ${LLAMA_LIB_INSTALL_DIR})
++    install(TARGETS ${TARGET} LIBRARY DESTINATION ${LLAMA_PRIVATE_LIB_INSTALL_DIR})
  endif()
  
  # llama-server executable

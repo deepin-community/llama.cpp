@@ -1,3 +1,20 @@
+llama.cpp (1:0.1.2+dfsg-1~exp1) experimental; urgency=medium
+
+  libllama0 is a public library now, installed to /usr/lib/<multi-arch>. When
+  building programs using libllama-dev, you no longer need to account for its
+  private location. Nor do you need to account for a private location of the
+  pkg-config and CMake configurations.
+
+ -- Christian Kastner <ckk@debian.org>  Thu, 20 Aug 2026 15:19:23 +0200
+
+llama.cpp (10192+dfsg-2~exp1) experimental; urgency=medium
+
+  The systemd service files have been factored out into the new package
+  'llama.cpp-services' so that the dependencies of 'llama.cpp-tools' could be
+  kept at a minimum.
+
+ -- Christian Kastner <ckk@debian.org>  Fri, 31 Jul 2026 10:27:24 +0200
+
 llama.cpp (9190+dfsg-1) unstable; urgency=medium
 
   The earlier alternatives-based UI management has been replaced by a
